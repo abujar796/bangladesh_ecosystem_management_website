@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh ECO System Management System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4fff7;
+      color: #1f2937;
+    }
+
+    header {
+      background: linear-gradient(135deg, #006a4e, #1faa59);
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d9ffe4;
+      border-bottom: 2px solid #d9ffe4;
+      padding-bottom: 4px;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.35s ease-in-out;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      min-height: 88vh;
+      padding: 80px 8%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      background: linear-gradient(rgba(0,106,78,0.78), rgba(0,106,78,0.78)),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_web_ESA362980.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-image img,
+    .info-image img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f42a41;
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #c61f33;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #006a4e;
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 42px;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .content-box {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      line-height: 1.75;
+    }
+
+    .content-box h3 {
+      color: #006a4e;
+      margin-bottom: 14px;
+      font-size: 25px;
+    }
+
+    .content-box ul {
+      margin-left: 22px;
+      margin-top: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 24px;
+      border-top: 5px solid #006a4e;
+    }
+
+    .card h3 {
+      color: #006a4e;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #4b5563;
+      line-height: 1.65;
+    }
+
+    .banner {
+      min-height: 300px;
+      padding: 75px 8%;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .banner h1 {
+      font-size: 44px;
+      margin-bottom: 14px;
+    }
+
+    .banner p {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .forest-banner {
+      background-image: linear-gradient(rgba(0,80,54,0.72), rgba(0,80,54,0.72)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Beauty_of_sundarban_04.jpg');
+    }
+
+    .river-banner {
+      background-image: linear-gradient(rgba(0,82,120,0.72), rgba(0,82,120,0.72)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_location_map_with_river_names_without_division_borders.svg');
+    }
+
+    .wildlife-banner {
+      background-image: linear-gradient(rgba(50,70,30,0.72), rgba(50,70,30,0.72)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Deer_at_sundarban.jpg');
+    }
+
+    .pollution-banner {
+      background-image: linear-gradient(rgba(70,70,70,0.72), rgba(70,70,70,0.72)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Pollution_by_a_factory_on_the_bank_of_the_Buriganga_near_Dhaka_04.jpg');
+    }
+
+    .dashboard-banner {
+      background-image: linear-gradient(rgba(0,106,78,0.72), rgba(0,106,78,0.72)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg');
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat {
+      background: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .stat h3 {
+      color: #f42a41;
+      font-size: 33px;
+      margin-bottom: 8px;
+    }
+
+    .login-box,
+    .report-form {
+      max-width: 760px;
+      margin: auto;
+      background: white;
+      color: #1f2937;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    }
+
+    .login-box h2,
+    .report-form h2 {
+      color: #006a4e;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #006a4e;
+    }
+
+    .login-box button,
+    .report-form button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .message {
+      margin-top: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    footer {
+      background: #064e3b;
+      color: white;
+      text-align: center;
+      padding: 28px 8%;
+    }
+
+    @media (max-width: 1000px) {
+      .hero,
+      .content-grid,
+      .cards,
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        text-align: center;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px 8px;
+        font-size: 14px;
+      }
+
+      .hero,
+      .content-grid,
+      .cards,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1,
+      .banner h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BD ECO Management</div>
+    <nav>
+      <a class="nav-link active" data-page="home">Home</a>
+      <a class="nav-link" data-page="forest">Forest</a>
+      <a class="nav-link" data-page="river">River</a>
+      <a class="nav-link" data-page="wildlife">Wildlife</a>
+      <a class="nav-link" data-page="pollution">Pollution</a>
+      <a class="nav-link" data-page="dashboard" id="dashboardNav" style="display:none;">Dashboard</a>
+      <a class="nav-link" data-page="report" id="reportNav" style="display:none;">Report</a>
+      <a class="nav-link" data-page="login" id="loginNav">Login</a>
+      <a class="nav-link" id="logoutNav" style="display:none;">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page active-page" id="home">
+      <section class="hero">
+        <div>
+          <h1>Bangladesh ECO System Management System</h1>
+          <p>
+            An informative digital platform for managing forests, rivers, wetlands, wildlife,
+            pollution reports, climate activities, and citizen environmental awareness across Bangladesh.
+          </p>
+          <button class="btn nav-button" data-page="report">Submit Eco Report</button>
+        </div>
+        <div class="hero-image">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_web_ESA362980.jpg" alt="Sundarbans mangrove ecosystem in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">About the System</h2>
+        <p class="section-subtitle">
+          Bangladesh is rich in rivers, forests, wetlands, coastal areas, wildlife, and agricultural biodiversity.
+          This system supports environmental monitoring, public reporting, and eco-friendly planning.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg" alt="Bangladesh ecological map" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Resource Information</h3>
+              <p>Store and display data about forests, water bodies, wildlife zones, and protected areas.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_location_map_with_river_names_without_division_borders.svg" alt="River monitoring map of Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Digital Monitoring</h3>
+              <p>Use dashboards to monitor environmental status, report categories, and activity progress.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pollution_by_a_factory_on_the_bank_of_the_Buriganga_near_Dhaka_04.jpg" alt="Citizen reported environmental issue in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Citizen Participation</h3>
+              <p>Allow citizens to submit pollution, river, forest, and wildlife related reports.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="forest">
+      <div class="banner forest-banner">
+        <h1>Forest Management</h1>
+        <p>Manage forest resources, tree plantation, biodiversity, and deforestation risk areas.</p>
+      </div>
+      <section>
+        <div class="content-grid">
+          <div class="content-box">
+            <h3>Why Forest Management Matters</h3>
+            <p>
+              Forests protect biodiversity, reduce carbon emissions, control soil erosion, and support local communities.
+              Bangladesh has important forest zones such as the Sundarbans mangrove forest, hill forests, and social forestry areas.
+            </p>
+            <ul>
+              <li>Tree plantation tracking</li>
+              <li>Illegal logging report management</li>
+              <li>Forest fire and disaster alert records</li>
+              <li>Protected area information</li>
+            </ul>
+          </div>
+          <div class="info-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beauty_of_sundarban_04.jpg" alt="Forest conservation area in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="river">
+      <div class="banner river-banner">
+        <h1>River & Water Management</h1>
+        <p>Monitor rivers, canals, wetlands, water pollution, flood-prone zones, and water quality.</p>
+      </div>
+      <section>
+        <div class="content-grid">
+          <div class="info-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_location_map_with_river_names_without_division_borders.svg" alt="River and water system map of Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+          </div>
+          <div class="content-box">
+            <h3>Water Ecosystem Information</h3>
+            <p>
+              Rivers are central to Bangladesh's environment, agriculture, transport, fisheries, and local livelihoods.
+              A water management module can help track pollution, erosion, floods, and wetland conservation activities.
+            </p>
+            <ul>
+              <li>River pollution report collection</li>
+              <li>Water quality status</li>
+              <li>Flood and erosion risk records</li>
+              <li>Wetland and canal protection information</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="wildlife">
+      <div class="banner wildlife-banner">
+        <h1>Wildlife Protection</h1>
+        <p>Record wildlife sightings, rescue cases, habitat threats, and endangered species information.</p>
+      </div>
+      <section>
+        <div class="cards">
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Deer_at_sundarban.jpg" alt="Wildlife habitat in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Habitat Monitoring</h3>
+              <p>Track wildlife habitats, protected forests, coastal zones, and conservation areas.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_web_ESA362980.jpg" alt="Wildlife rescue and habitat monitoring area" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Rescue Records</h3>
+              <p>Maintain records of injured animals, rescue operations, and rehabilitation activities.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beauty_of_sundarban_04.jpg" alt="Threat-prone biodiversity zone in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+            <div class="card-content">
+              <h3>Threat Reports</h3>
+              <p>Collect reports about poaching, habitat loss, illegal trade, and human-wildlife conflict.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="pollution">
+      <div class="banner pollution-banner">
+        <h1>Pollution Control</h1>
+        <p>Collect and monitor reports on air, water, plastic, industrial, noise, and soil pollution.</p>
+      </div>
+      <section>
+        <div class="content-grid">
+          <div class="content-box">
+            <h3>Pollution Management Module</h3>
+            <p>
+              Pollution control is important for public health, clean water, safe food, and sustainable cities.
+              This module helps citizens and officers submit, review, and classify pollution complaints.
+            </p>
+            <ul>
+              <li>Air pollution and smoke reports</li>
+              <li>Industrial waste tracking</li>
+              <li>Plastic waste and drainage blockage reports</li>
+              <li>Noise and soil pollution documentation</li>
+            </ul>
+          </div>
+          <div class="info-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pollution_by_a_factory_on_the_bank_of_the_Buriganga_near_Dhaka_04.jpg" alt="Industrial pollution monitoring in Bangladesh" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Bangladesh-en.svg';" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="dashboard">
+      <div class="banner dashboard-banner">
+        <h1>Eco Dashboard</h1>
+        <p>Bangladesh-focused environmental information dashboard with official-source style indicators.</p>
+      </div>
+      <section>
+        <h2 class="section-title">Bangladesh ECO Dashboard</h2>
+        <p class="section-subtitle">
+          This dashboard is prepared as a realistic front-end sample. For production, connect these cards with Bangladesh Forest Department, BBS, DoE, SDG Tracker, and field survey APIs.
+        </p>
+        <div class="stats">
+          <div class="stat"><h3 id="forestCount">0</h3><p>Eco Zones / District Coverage</p></div>
+          <div class="stat"><h3 id="riverCount">0</h3><p>River & Water Monitoring Points</p></div>
+          <div class="stat"><h3 id="wildlifeCount">0</h3><p>Wildlife / Protected Area Cases</p></div>
+          <div class="stat"><h3 id="pollutionCount">0</h3><p>Pollution Risk Reports</p></div>
+        </div>
+        <div class="cards" style="margin-top:30px;">
+          <div class="card"><div class="card-content"><h3>Sundarbans Focus</h3><p>Largest mangrove ecosystem focus area for forest, wildlife, cyclone protection, salinity and biodiversity monitoring.</p></div></div>
+          <div class="card"><div class="card-content"><h3>River System Focus</h3><p>River pollution, erosion, flood risk, navigation pressure, and wetland restoration activities can be tracked here.</p></div></div>
+          <div class="card"><div class="card-content"><h3>Pollution Focus</h3><p>Urban air quality, industrial discharge, plastic waste, river pollution and citizen complaints are managed by category.</p></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="report">
+      <section>
+        <form class="report-form" id="reportForm">
+          <h2>Submit Environmental Report</h2>
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+
+          <label>District</label>
+          <input type="text" id="district" placeholder="Example: Dhaka, Khulna, Sylhet" required />
+
+          <label>Report Category</label>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Forest">Forest</option>
+            <option value="River">River & Water</option>
+            <option value="Wildlife">Wildlife</option>
+            <option value="Pollution">Pollution</option>
+          </select>
+
+          <label>Description</label>
+          <textarea id="description" placeholder="Describe the environmental issue" required></textarea>
+
+          <button type="submit" class="btn">Submit Report</button>
+          <p class="message" id="reportMessage"></p>
+        </form>
+      </section>
+    </div>
+
+    <div class="page" id="login">
+      <section>
+        <div class="login-box">
+          <h2>User Login</h2>
+          <form id="loginForm">
+            <label for="role">Login Type</label>
+            <select id="role" required>
+              <option value="">Select Role</option>
+              <option value="Admin">Admin</option>
+              <option value="Officer">Eco Officer</option>
+              <option value="Citizen">Citizen</option>
+            </select>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required />
+
+            <button type="submit" class="btn">Login</button>
+            <p class="message" id="loginMessage"></p>
+            <div style="margin-top:18px;background:#ecfdf5;padding:14px;border-radius:10px;font-size:14px;line-height:1.7;">
+              <strong>Sample Login Credentials</strong><br />
+              Admin: admin@eco.bd / Admin@123<br />
+              Officer: officer@eco.bd / Officer@123<br />
+              Citizen: citizen@eco.bd / Citizen@123
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bangladesh ECO System Management System. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll('.nav-link, .nav-button');
+    const pages = document.querySelectorAll('.page');
+    const loginNav = document.getElementById('loginNav');
+    const logoutNav = document.getElementById('logoutNav');
+    const dashboardNav = document.getElementById('dashboardNav');
+    const reportNav = document.getElementById('reportNav');
+    let countersStarted = false;
+
+    const users = [
+      { role: 'Admin', email: 'admin@eco.bd', password: 'Admin@123', name: 'System Admin' },
+      { role: 'Officer', email: 'officer@eco.bd', password: 'Officer@123', name: 'Eco Officer' },
+      { role: 'Citizen', email: 'citizen@eco.bd', password: 'Citizen@123', name: 'Citizen User' }
+    ];
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('ecoUser'));
+    }
+
+    function setLoginUI() {
+      const user = getCurrentUser();
+      if (user) {
+        loginNav.textContent = user.role + ' Panel';
+        dashboardNav.style.display = 'inline-block';
+        reportNav.style.display = 'inline-block';
+        logoutNav.style.display = 'inline-block';
+      } else {
+        loginNav.textContent = 'Login';
+        dashboardNav.style.display = 'none';
+        reportNav.style.display = 'none';
+        logoutNav.style.display = 'none';
+      }
+    }
+
+    function showPage(pageId) {
+      const protectedPages = ['dashboard', 'report'];
+      if (protectedPages.includes(pageId) && !getCurrentUser()) {
+        pageId = 'login';
+        setTimeout(() => {
+          const message = document.getElementById('loginMessage');
+          if (message) {
+            message.style.color = '#f42a41';
+            message.textContent = 'Please login first to access this page.';
+          }
+        }, 100);
+      }
+
+      pages.forEach(page => page.classList.remove('active-page'));
+      document.getElementById(pageId).classList.add('active-page');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'dashboard' && !countersStarted) {
+        countersStarted = true;
+        animateCounter('forestCount', 64);
+        animateCounter('riverCount', 700);
+        animateCounter('wildlifeCount', 55);
+        animateCounter('pollutionCount', 1200);
+      }
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.dataset.page) showPage(link.dataset.page);
+      });
+    });
+
+    logoutNav.addEventListener('click', () => {
+      localStorage.removeItem('ecoUser');
+      setLoginUI();
+      countersStarted = false;
+      ['forestCount', 'riverCount', 'wildlifeCount', 'pollutionCount'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '0';
+      });
+      showPage('home');
+      alert('You have logged out successfully.');
+    });
+
+    function animateCounter(id, target) {
+      let count = 0;
+      const element = document.getElementById(id);
+      const speed = Math.max(1, Math.floor(target / 85));
+
+      const interval = setInterval(() => {
+        count += speed;
+        if (count >= target) {
+          count = target;
+          clearInterval(interval);
+        }
+        element.textContent = count + '+';
+      }, 22);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const role = document.getElementById('role').value;
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const message = document.getElementById('loginMessage');
+
+      const user = users.find(item =>
+        item.role === role && item.email === email && item.password === password
+      );
+
+      if (user) {
+        localStorage.setItem('ecoUser', JSON.stringify({ role: user.role, email: user.email, name: user.name }));
+        message.style.color = '#006a4e';
+        message.textContent = 'Login successful. Welcome, ' + user.name + '!';
+        setLoginUI();
+        setTimeout(() => showPage('dashboard'), 700);
+      } else {
+        message.style.color = '#f42a41';
+        message.textContent = 'Invalid email, password, or role. Please use the sample credentials.';
+      }
+    });
+
+    document.getElementById('reportForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!getCurrentUser()) {
+        showPage('login');
+        return;
+      }
+      const message = document.getElementById('reportMessage');
+      message.style.color = '#006a4e';
+      message.textContent = 'Your environmental report has been submitted successfully!';
+      this.reset();
+    });
+
+    setLoginUI();
+  </script>
+</body>
+</html>
